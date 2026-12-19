@@ -14,3 +14,5 @@ hugo_stats.json
 content/posts/experience.md
 themes
 content/resume/resume-october.md
+# private second-brain notes: local only, never pushed
+content/private/
