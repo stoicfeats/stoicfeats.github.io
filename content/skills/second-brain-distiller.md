@@ -29,7 +29,7 @@ Read the invocation for a mode word:
 | `journal`, `public`, `post` | **journal** | a public post in `content/journal/` |
 | `private`, `brain`, `me` | **private** | a private note in `content/private/` (never pushed) |
 | `both` | **both** | the public post and a private note |
-| none | **ask** | do steps 1–5 first, then end with one line: "Save this as: journal (public) / private / both / skip?" |
+| none | **ask** | do steps 1–6 first, then end with one line: "Save this as: journal (public) / private / both / skip?" |
 
 Never hold the analysis hostage to the question. The person gets the full chat output either way.
 
@@ -59,7 +59,7 @@ For anything nuanced or a myth, explain the mechanism in one or two sentences.
 ## 4. First principles and a concept map
 
 - Add the "why it works under the hood" layer the author skipped.
-- Draw the system as a Mermaid `flowchart` (preferred, the site can render it) or ASCII: concepts, causes and effects.
+- Draw the system as a Mermaid `flowchart` (preferred, the site renders it) or ASCII: concepts, causes and effects.
 
 ## 5. Learn it (chat only)
 
