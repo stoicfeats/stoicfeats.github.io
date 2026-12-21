@@ -24,6 +24,21 @@ content/
 └── resume/            # professional resume
 ```aa
 
+## private vault
+
+private notes are encrypted before they ever reach git, and decrypted only in your browser at `/vault`.
+
+```bash
+make vault-init        # once: pick a passphrase (5+ random words), commit static/vault/key.json
+# write notes in content/private/ (git-ignored), then:
+make vault             # encrypts them into static/vault/notes/, commit those
+```
+
+- adding a note only needs the public key, so a cloud session can add one without your passphrase.
+- at `/vault`, unlock once with "remember on this device"; a `vault` link then appears in the footer on that device only. `lock` forgets it.
+- `node scripts/vault.mjs passwd` changes the passphrase; `remove <slug>` deletes a note.
+- security rests on the passphrase: anyone can download the encrypted files and guess offline, so use a long one.
+
 ## customization
 
 - homepage: edit `content/_index.md`
