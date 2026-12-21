@@ -1,0 +1,150 @@
+{{ define "main" }}
+<meta name="robots" content="noindex, nofollow">
+<h1>vault</h1>
+
+<div id="vault-locked">
+  <p style="color: #666;">private notes. encrypted in this repo, decrypted only in your browser.</p>
+  <form id="vault-form" autocomplete="off">
+    <input id="vault-pass" type="password" placeholder="passphrase" autocomplete="current-password"
+      style="width: 100%; max-width: 22rem; padding: 0.4rem; font: inherit;">
+    <label style="display: block; margin: 0.6rem 0;">
+      <input id="vault-remember" type="checkbox" checked> remember on this device
+    </label>
+    <button type="submit" style="font: inherit; padding: 0.3rem 0.9rem;">unlock</button>
+    <span id="vault-status" style="margin-left: 0.6rem; color: #666;"></span>
+  </form>
+</div>
+
+<div id="vault-open" hidden>
+  <p style="color: #666;">
+    <span id="vault-count"></span> ·
+    <a href="#" id="vault-lock">lock</a>
+  </p>
+  <div id="vault-list"></div>
+  <article id="vault-note" hidden>
+    <p><a href="#">← all notes</a></p>
+    <h1 id="vault-note-title"></h1>
+    <p id="vault-note-meta" style="font-size: 0.9em; color: #666; margin-top: -0.5rem;"></p>
+    <div id="vault-note-body"></div>
+  </article>
+</div>
+
+<script type="module">
+import { getKey, saveKey, clearKey, b64 } from "{{ "js/vault-store.js" | relURL }}";
+const base = "{{ "vault/" | relURL }}";
+const $ = (id) => document.getElementById(id);
+const subtle = crypto.subtle;
+let notes = [];
+
+async function unlockWithPassphrase(pass) {
+  const res = await fetch(base + "key.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("not set up");
+  const kf = await res.json();
+  const sp = kf.privateKey;
+  const baseKey = await subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const aes = await subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(sp.salt), iterations: sp.iterations },
+    baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pkcs8 = await subtle.decrypt({ name: "AES-GCM", iv: b64(sp.iv) }, aes, b64(sp.data));
+  // non-extractable: the browser can use it but no script can read it back out
+  return subtle.importKey("pkcs8", pkcs8, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["unwrapKey"]);
+}
+
+async function loadNotes(priv) {
+  const { notes: ids } = await (await fetch(base + "manifest.json", { cache: "no-store" })).json();
+  const out = await Promise.all(ids.map(async (id) => {
+    try {
+      const n = await (await fetch(base + "notes/" + id + ".json", { cache: "no-store" })).json();
+      const key = await subtle.unwrapKey("raw", b64(n.key), priv, { name: "RSA-OAEP" }, { name: "AES-GCM" }, false, ["decrypt"]);
+      const plain = await subtle.decrypt({ name: "AES-GCM", iv: b64(n.iv) }, key, b64(n.data));
+      return JSON.parse(new TextDecoder().decode(plain));
+    } catch { return null; }
+  }));
+  return out.filter(Boolean).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+
+function renderList() {
+  $("vault-count").textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+  const list = $("vault-list");
+  list.replaceChildren();
+  const ul = document.createElement("ul");
+  ul.style.cssText = "list-style: none; padding: 0;";
+  for (const n of notes) {
+    const li = document.createElement("li");
+    li.style.cssText = "display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;";
+    const a = document.createElement("a");
+    a.href = "#" + encodeURIComponent(n.slug);
+    a.textContent = String(n.title).toLowerCase();
+    const d = document.createElement("span");
+    d.style.cssText = "flex-shrink: 0; margin-left: 1rem; color: #666;";
+    d.textContent = String(n.date).slice(0, 10);
+    li.append(a, d);
+    ul.append(li);
+  }
+  list.append(ul);
+}
+
+async function route() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const n = notes.find((x) => x.slug === slug);
+  $("vault-list").hidden = !!n;
+  $("vault-note").hidden = !n;
+  if (!n) return;
+  $("vault-note-title").textContent = String(n.title).toLowerCase();
+  const tags = Array.isArray(n.tags) ? n.tags.map((t) => "#" + t).join(" ") : "";
+  $("vault-note-meta").textContent = [String(n.date).slice(0, 10), n.meta?.status, tags].filter(Boolean).join(" · ");
+  const { marked } = await import("https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js");
+  const body = $("vault-note-body");
+  body.innerHTML = marked.parse(n.body);
+  const blocks = body.querySelectorAll("pre code.language-mermaid");
+  if (blocks.length) {
+    for (const c of blocks) { const p = document.createElement("pre"); p.className = "mermaid"; p.textContent = c.textContent; c.parentElement.replaceWith(p); }
+    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+    mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "neutral" });
+    await mermaid.run({ nodes: body.querySelectorAll(".mermaid") });
+  }
+  window.scrollTo(0, 0);
+}
+
+async function open(priv) {
+  notes = await loadNotes(priv);
+  $("vault-locked").hidden = true;
+  $("vault-open").hidden = false;
+  renderList();
+  route();
+}
+
+$("vault-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.submitter;
+  btn.disabled = true;
+  $("vault-status").textContent = "unlocking…";
+  try {
+    const priv = await unlockWithPassphrase($("vault-pass").value);
+    $("vault-pass").value = "";
+    if ($("vault-remember").checked) await saveKey(priv);
+    $("vault-status").textContent = "";
+    await open(priv);
+  } catch (err) {
+    $("vault-status").textContent = err.message === "not set up" ? "vault not set up yet" : "wrong passphrase";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("vault-lock").addEventListener("click", async (e) => {
+  e.preventDefault();
+  await clearKey();
+  notes = [];
+  $("vault-list").replaceChildren();
+  $("vault-note-body").replaceChildren();
+  $("vault-open").hidden = true;
+  $("vault-locked").hidden = false;
+  history.replaceState(null, "", location.pathname);
+});
+
+addEventListener("hashchange", route);
+
+const saved = await getKey();
+if (saved) open(saved).catch(() => {});
+</script>
+{{ end }}

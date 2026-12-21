@@ -1,8 +1,13 @@
 <footer class="site-footer">
     <p>
         {{ if .IsHome }}
-        <a href="/posts">posts</a> {{ else }} <a href="/">home</a> {{ end }}<br />
+        <a href="/posts">posts</a> {{ else }} <a href="/">home</a> {{ end }}<span id="vault-link" hidden> · <a href="/vault/">vault</a></span><br />
         <a href="mailto:stoicfeats@gmail.com">stoicfeats@gmail.com</a
     >
   </p>
+  <script type="module">
+    // shows the vault link only on a device where the vault is unlocked
+    import { getKey } from "/js/vault-store.js";
+    if (await getKey()) document.getElementById("vault-link").hidden = false;
+  </script>
 </footer>

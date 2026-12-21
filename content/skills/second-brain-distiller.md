@@ -5,7 +5,7 @@ draft: false
 tags: [claude-skill, learning, second-brain]
 ---
 
-turns a tweet, thread, article or raw note into a verified knowledge node. it strips the noise, checks every claim against the research, rebuilds the idea from first principles, and either publishes it to my [journal](/journal) or keeps it as a private note.
+turns a tweet, thread, article or raw note into a verified knowledge node. it strips the noise, checks every claim against the research, rebuilds the idea from first principles, and either publishes it to my [journal](/journal) or encrypts it into my private vault.
 
 **pipeline:** source → atomic claims → evidence check (verified / nuanced / myth / unverified) → first-principles map → journal post or private note.
 
@@ -119,12 +119,16 @@ boundary conditions, open questions, what would change my mind.
 
 ### Private note
 
-Path: `content/private/<kebab-slug>.md`. Same frontmatter plus `visibility: private` and `draft: true`. It includes everything: the learning prescription, the Socratic prompts and the personal application. `content/private/` is git-ignored, so it only exists on the user's machine and shows up with `make run` (`hugo server -D`).
+Path: `content/private/<kebab-slug>.md`. Same frontmatter plus `visibility: private` and `draft: true`. It includes everything: the learning prescription, the Socratic prompts and the personal application. `content/private/` is git-ignored, so the plain text never reaches git.
+
+Private notes are published to the site's encrypted vault (`/vault`), which only the user can unlock with their passphrase. Encrypting needs only the public key in `static/vault/key.json`, never the passphrase. Never ask for the passphrase.
 
 ### How to save it
 
-- **Repo available** (Claude Code with the repo cloned): write the file. For a journal post, commit on a branch named `journal/<slug>`, push, and open a pull request so the user can read it before it goes live. For a private note, write it and never `git add` it; check `git status` shows it ignored.
-- **No repo** (plain chat): give the file in one fenced block with its path on top, ready to paste.
+- **Repo available** (Claude Code with the repo cloned):
+  - Journal post: write the file, commit on a branch named `journal/<slug>`, push, and open a pull request so the user can read it before it goes live.
+  - Private note: write it to `content/private/<slug>.md`, run `node scripts/vault.mjs add content/private/<slug>.md`, then commit only `static/vault/` (the encrypted note and `manifest.json`) on a branch named `vault/<slug>` and open a pull request. Before committing, check `git status` lists no file under `content/private/`. If `static/vault/key.json` doesn't exist, the vault isn't set up: keep the note local and tell the user to run `make vault-init` once.
+- **No repo** (plain chat): give the file in one fenced block with its path on top, ready to paste. For a private note, add one line: save it in `content/private/` and run `make vault`.
 
 ## Output order in chat
 
