@@ -1,7 +1,8 @@
 ---
-title: "egocentric bais"
+title: "egocentric bias"
 date: 2025-10-25T11:31:21+05:30
 draft: false
+topic: "brain"
 ---
 
 egocentric bias means **tendency to over-rely on one's own perspective and overestimate personal role or importance in events**.

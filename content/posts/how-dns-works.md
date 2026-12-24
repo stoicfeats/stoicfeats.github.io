@@ -2,6 +2,7 @@
 title: "how dns works"
 date: 2025-10-25T11:31:21+05:30
 draft: false
+topic: "systems"
 ---
 
 DNS, or domain name system, acts as the internet's phonebook. it converts easy-to-remember names like www.google.com into numerical IP addresses like 142.250.183.132 that computers use to communicate.

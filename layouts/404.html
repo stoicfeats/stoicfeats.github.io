@@ -1,8 +1,5 @@
 {{ define "main" }}
-
-{{- partial "back_link.html" . -}}
-
-<header>
-    <h1>404 Not Found</h1>
-</header>
+<p class="sh">NAME</p>
+<div class="b"><h1>404: no manual entry for this page</h1>
+<p>Try <a href="{{ "/" | relURL }}">stoicfeats(1)</a>, <a href="{{ "projects/" | relURL }}">projects(7)</a> or <a href="{{ "posts/" | relURL }}">posts(7)</a>.</p></div>
 {{ end }}

@@ -1,22 +1,31 @@
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {{ if .IsPage }} <meta name="description" content="{{ .Summary }}">  {{ end }}
-
-  <title>
-    {{ if not .IsHome }}
-      {{ .Title }}
-    {{ else }}
-      {{ $.Site.Title }}
-    {{ end }}
-  </title>
-
-
-  <link rel="shortcut icon" type="image/x-icon" href="{{ $.Site.Params.favicon | relURL }}" />
-  {{ $options := (dict "outputStyle" "compressed" "enableSourceMap" (not hugo.IsProduction)) }}
-  {{ $sass := resources.Get "css/main.scss" }}
-  {{ $style := $sass | css.Sass $options | resources.Fingerprint "sha512" }}
-  <link rel="stylesheet" href="{{ $style.Permalink | relURL }}" integrity="{{ $style.Data.Integrity }}" />
-  {{ if .Params.mathjax }} {{ partial "mathjax.html" . }} {{ end }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome (printf "%s, ai engineer" site.Data.profile.name) (printf "%s · stoicfeats" (lower .Title)) }}
+  {{- $desc := .Params.line | default (cond .IsPage (.Summary | plainify | truncate 155) site.Params.description) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta property="og:image" content="{{ "images/profile.png" | absURL }}">
+  <link rel="icon" href="{{ site.Params.favicon | relURL }}">
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="stoicfeats" href="{{ .RelPermalink }}">
+  {{- end }}
+  <script>
+    // before first paint, so neither the theme nor the chosen flag flickers
+    (function (r) {
+      try { var t = localStorage.getItem("theme"); if (t) r.dataset.theme = t; } catch (e) {}
+      var f = location.hash.slice(1);
+      if (/^(recruiter|engineer|human)$/.test(f)) r.dataset.flag = f;
+    })(document.documentElement);
+  </script>
+  <link rel="preload" href="{{ "fonts/IBMPlexMono-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- $css := resources.Get "css/stoicfeats.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- $js := resources.Get "js/stoicfeats.js" | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 </head>

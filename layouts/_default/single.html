@@ -1,21 +1,11 @@
 {{ define "main" }}
-{{ partial "back_link.html" .}}
-
-<article>
-    <p class="post-meta">
-        <time datetime="{{ .Date }}">
-            {{ .Date | time.Format site.Params.theme_config.date_format }}
-        </time>
-    </p>
-
-    <h1>{{ .Title }}</h1>
-
-    {{ if .Params.toc }}
-        <aside {{ if .Params.tocBorder }} class="toc" {{ end }}>
-            {{ .TableOfContents }}
-        </aside>
-    {{ end }}
-
-    {{ .Content }}
+<p class="sh">NAME</p>
+<div class="b">
+  <h1>{{ lower .Title }}</h1>
+  <p class="mu"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .Params.topic }}, {{ . }}{{ end }}, {{ .ReadingTime }} min</p>
+</div>
+<article class="prose">
+{{ .Content }}
 </article>
+{{ partial "see_also.html" . }}
 {{ end }}

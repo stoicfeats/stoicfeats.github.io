@@ -1,7 +1,8 @@
 ---
-title: "caffiene and headaches"
+title: "caffeine and headaches"
 date: 2025-11-06T11:31:21+05:30
 draft: false
+topic: "brain"
 ---
 
 ## 1. Is coffee a vasodilator or vasoconstrictor?

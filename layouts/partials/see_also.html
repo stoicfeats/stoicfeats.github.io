@@ -1,0 +1,11 @@
+<h2>SEE ALSO</h2>
+<div class="b"><p>
+  {{- with .Params.project_url }}<a href="{{ . }}">{{ (urls.Parse .).Host }}</a>, {{ end -}}
+  {{- with .Params.repo }}<a href="{{ . }}">source(1)</a>, {{ end -}}
+  {{- if .IsPage }}
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ lower .Title }}</a>, {{ end -}}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ lower .Title }}</a>, {{ end -}}
+  {{- end }}
+  {{- with .Parent }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ lower .Title }}(7)</a>, {{ end }}{{ end -}}
+  <a href="{{ "/" | relURL }}">stoicfeats(1)</a>
+</p></div>

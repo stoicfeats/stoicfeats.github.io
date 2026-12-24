@@ -2,6 +2,7 @@
 title: "startup funding terms"
 date: 2025-11-23T09:00:00+05:30
 draft: false
+topic: "startups"
 ---
 
 ## Angel Investors

@@ -2,6 +2,7 @@
 title: "demystifying web hosting"
 date: 2026-04-03T12:00:00+05:30
 draft: false
+topic: "systems"
 ---
 
 When you first start building full-stack applications or AI automations, the hardest part isn't writing the code. It is figuring out how to get that code onto the internet.

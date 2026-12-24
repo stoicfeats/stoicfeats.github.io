@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $dev := hugo.IsDevelopment }}
+<p class="sh">NAME</p>
+<div class="b"><h1>{{ lower .Title }}{{ with .Params.line }}: {{ . }}{{ end }}</h1>
+{{ with .Params.project_url }}<p><a href="{{ . }}">{{ (urls.Parse .).Host }}</a></p>{{ end }}</div>
+{{ with .Params.why }}<h2>DESCRIPTION</h2><div class="b"><p>{{ . }}</p></div>{{ end }}
+{{ with .Params.arch }}
+<h2>ARCHITECTURE</h2>
+<div class="b">
+  {{ $w := 0 }}{{ range . }}{{ $w = math.Max $w (strings.RuneCount (index . 0)) | int }}{{ end }}
+  {{ $n := len . }}{{ $mid := add (div $w 2) 1 }}
+  <ol class="arch">{{ range $i, $r := . }}{{ $name := index $r 0 }}{{ $last := eq (add $i 1) $n }}
+    <li><pre><span aria-hidden="true">┌{{ strings.Repeat (add $w 2) "─" }}┐
+│ </span>{{ $name }}<span aria-hidden="true">{{ strings.Repeat (sub $w (strings.RuneCount $name)) " " }} │
+{{ if $last }}└{{ strings.Repeat (add $w 2) "─" }}┘{{ else }}└{{ strings.Repeat (sub $mid 1) "─" }}┬{{ strings.Repeat (sub (add $w 2) $mid) "─" }}┘
+{{ strings.Repeat $mid " " }}▼{{ end }}</span></pre><span>{{ index $r 1 }}</span></li>{{ end }}
+  </ol>
+  {{ with $.Params.stack }}<p class="mu">{{ . }}</p>{{ end }}
+</div>
+{{ end }}
+{{ if and .Params.line (or .Params.setup .Params.repo $dev) }}
+<h2>SETUP</h2>
+<div class="b"><pre>
+{{- if .Params.repo }}$ git clone {{ .Params.repo }}
+{{ else if $dev }}<span class="blank">[public repo url, or leave blank if it is private]</span>
+{{ end }}
+{{- range .Params.setup }}$ {{ . }}
+{{ else }}{{ if $dev }}<span class="blank">[commands to run it]</span>{{ end }}{{ end -}}
+</pre></div>
+{{ end }}
+{{ with .Content }}<h2>NOTES</h2><article class="prose">{{ . }}</article>{{ end }}
+{{ partial "see_also.html" . }}
+{{ end }}

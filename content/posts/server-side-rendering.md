@@ -2,6 +2,7 @@
 title: "server-side-rendering"
 date: 2025-10-26T12:08:58+05:30
 draft: false
+topic: "systems"
 ---
 
 ### **🧩 1. What is Client-Side Rendering (CSR)?**

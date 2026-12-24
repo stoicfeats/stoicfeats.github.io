@@ -1,0 +1,37 @@
+# everything the homepage says about you.
+# an empty value shows as a [blank] while you run the site locally,
+# and is left out completely on the live site.
+
+name    = "yash chaudhary"
+handle  = "stoicfeats"
+tagline = "ai engineer, polymath, soccer and nootropics."
+email   = "stoicfeats@gmail.com"
+about   = [
+  "I build full-stack products and the ai inside them: retrieval pipelines, agents, and small tools I use every day.",
+  "The rest of the time I train, and read about how brains learn. This page is my resume. Pass a flag to get the version meant for you.",
+]
+human   = "Soccer, distance running and strength work. Then the science of it: what thinking costs, what caffeine does, why practice changes a brain."
+
+# --recruiter
+role        = "ai engineer, full-stack"
+stack       = "typescript, react, next.js, supabase, firebase"
+looking_for = ""
+based_in    = ""
+
+[links]
+github   = "https://github.com/stoicfeats"
+x        = ""
+linkedin = ""
+resume   = "" # e.g. "/resume/resume.pdf", once the real file is in static/resume/
+
+[training]
+soccer             = ""
+"distance running" = ""
+strength           = ""
+
+# one block per job, newest first
+# [[experience]]
+# when    = "2025 - now"
+# role    = ""
+# company = ""
+# did     = "one line: what you built and what changed because of it"

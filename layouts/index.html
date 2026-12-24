@@ -1,19 +1,129 @@
 {{ define "main" }}
+{{ $p := site.Data.profile }}
+{{ $dev := hugo.IsDevelopment }}
+{{ $projects := where (where site.RegularPages "Section" "projects") "Params.line" "ne" nil }}
+{{ $live := where $projects "Params.project_url" "ne" nil }}
+{{ $writing := where site.RegularPages "Params.topic" "ne" nil }}
 
-<div class="about-container">
-    <div class="profile-section">
-        <div class="profile-image">
-            <img src="/images/profile.png" alt="{{ .Title }}" style="width: 200%; max-width: 200px; height: full; margin-right: 0px; margin-top: -20px;" onerror="this.onerror=null; this.src='/images/profile.png'; if(!this.src.includes('default')) this.style.display='none';" />
-        </div>
+<div class="top">
+<div>
+<p class="sh">NAME</p>
+<div class="b"><h1>{{ $p.name }}, also {{ $p.handle }}. {{ $p.tagline }}</h1></div>
 
-        <div class="profile-info">
-            <h1>{{ .Title }}</h1>
-            {{ .Content }}
-        </div>
-    </div>
+<h2>SYNOPSIS</h2>
+<div class="b">
+  <form id="prompt" hidden>
+    <label for="cmd">$ stoicfeats</label>
+    <input id="cmd" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </form>
+  <div class="flags" id="flags" hidden>
+    {{ range slice "recruiter" "engineer" "human" }}<button type="button" class="flag" data-pick="{{ . }}" aria-pressed="false">--{{ . }}</button>
+    {{ end }}
+  </div>
+  <pre id="out" aria-live="polite"></pre>
 </div>
 
-<div class="menu-section">
-    {{ partial "menu_item.html" (dict "context" . "collection" $.Site.Data.menu.entries) }}
+<h2>DESCRIPTION</h2>
+<div class="b">
+  <div data-for="default">{{ range $p.about }}<p>{{ . }}</p>{{ end }}</div>
+  <dl class="kv" data-only="recruiter">
+    <dt>role</dt><dd>{{ $p.role }}</dd>
+    <dt>stack</dt><dd>{{ $p.stack }}{{ if $dev }} <span class="blank">[add only what you'd defend in an interview: python, rag, agents?]</span>{{ end }}</dd>
+    <dt>shipped</dt><dd>{{ len $live }} live projects, linked below</dd>
+    {{ if or $dev $p.looking_for }}<dt>looking for</dt><dd>{{ partial "blank.html" (dict "value" $p.looking_for "ask" "the role you want") }}</dd>{{ end }}
+    {{ if or $dev $p.based_in }}<dt>based in</dt><dd>{{ partial "blank.html" (dict "value" $p.based_in "ask" "city, time zone, remote or not") }}</dd>{{ end }}
+  </dl>
+  <p data-only="engineer">Every project page follows the same order: why it exists, its architecture, how to run it, and my notes. Open one below.</p>
+  <p data-only="human">{{ $p.human }}</p>
 </div>
+</div>
+<div class="face" role="img" aria-label="Portrait of a bearded stoic, broken in two, drawn in text characters">
+<pre class="on-light" aria-hidden="true">{{ site.Data.portrait.light }}</pre>
+<pre class="on-dark" aria-hidden="true">{{ site.Data.portrait.dark }}</pre>
+</div>
+</div>
+
+{{ if or $dev $p.experience }}
+<section data-for="default recruiter">
+<h2>EXPERIENCE</h2>
+<ul class="b">
+  {{ range $p.experience }}
+  <li class="row row-job"><span class="mu">{{ .when }}</span><span>{{ .role }}, {{ .company }}</span><span>{{ .did }}</span></li>
+  {{ else }}
+  <li class="row row-job"><span class="blank">[years]</span><span class="blank">[role, company]</span><span class="blank">[what you built, and what changed because of it]</span></li>
+  {{ end }}
+</ul>
+</section>
+{{ end }}
+
+<section data-for="default recruiter engineer">
+<h2>PROJECTS</h2>
+<ul class="b">{{ range $projects.ByWeight }}{{ partial "project_row.html" . }}{{ end }}</ul>
+</section>
+
+<section data-for="default engineer human">
+<h2>WRITING</h2>
+<ul class="b" id="writing">{{ range $writing.ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}</ul>
+<p class="b more"><a href="{{ "posts/" | relURL }}">all posts</a>, <a href="{{ "notes/" | relURL }}">all notes</a></p>
+</section>
+
+{{ $trains := false }}{{ range $p.training }}{{ if . }}{{ $trains = true }}{{ end }}{{ end }}
+{{ if or $dev $trains }}
+<section data-for="default human">
+<h2>TRAINING</h2>
+<div class="b"><dl class="kv">
+  {{ range $k := slice "soccer" "distance running" "strength" }}
+  {{ $v := index $p.training $k }}
+  {{ if or $dev $v }}<dt>{{ $k }}</dt><dd>{{ partial "blank.html" (dict "value" $v "ask" (index (dict "soccer" "position, team, years" "distance running" "best times" "strength" "best lifts") $k)) }}</dd>{{ end }}
+  {{ end }}
+</dl></div>
+</section>
+{{ end }}
+
+<section data-for="default engineer human">
+<h2>FILES</h2>
+{{ $dirs := slice }}
+{{ range slice
+  (dict "dir" "projects" "what" "why, architecture, setup and notes for each one")
+  (dict "dir" "posts" "what" "things I worked out and wrote down")
+  (dict "dir" "journal" "what" "things I read, checked against the evidence")
+  (dict "dir" "notes" "what" "working notes, by project")
+  (dict "dir" "wisdom" "what" "lines worth keeping")
+  (dict "dir" "skills" "what" "claude skills I use")
+  (dict "dir" "vault" "what" "encrypted. opens only on my devices")
+}}{{ if site.GetPage (printf "/%s" .dir) }}{{ $dirs = $dirs | append . }}{{ end }}{{ end }}
+<div class="b tree">
+  <p>~/stoicfeats.com</p>
+  <ul>{{ range $i, $d := $dirs }}
+    <li><span aria-hidden="true">{{ cond (eq (add $i 1) (len $dirs)) "└──" "├──" }} </span><a href="{{ printf "%s/" $d.dir | relURL }}">{{ $d.dir }}/</a><span class="mu">{{ $d.what }}</span></li>{{ end }}
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>EXIT STATUS</h2>
+<div class="b"><dl class="kv kv-exit">
+  <dt>0</dt><dd>you wrote to <a href="mailto:{{ $p.email }}">{{ $p.email }}</a></dd>
+  <dt>1</dt><dd>you kept scrolling</dd>
+</dl></div>
+</section>
+
+<section>
+<h2>SEE ALSO</h2>
+<div class="b"><p>
+  {{- $links := slice }}
+  {{- range slice (slice "github" "github(1)") (slice "resume" "resume.pdf(5)") (slice "x" "x(1)") (slice "linkedin" "linkedin(1)") }}
+    {{- $url := index $p.links (index . 0) }}
+    {{- if $url }}{{ $links = $links | append (printf `<a href="%s">%s</a>` ($url | relURL) (index . 1)) }}
+    {{- else if $dev }}{{ $links = $links | append (printf `<span class="blank">[%s link]</span>` (index . 0)) }}{{ end }}
+  {{- end }}
+  {{- delimit $links ", " | safeHTML }}
+</p></div>
+</section>
+
+{{ $index := slice }}
+{{ range site.RegularPages }}{{ if .Params.topic }}{{ $index = $index | append (dict "s" "posts" "t" (lower .Title) "u" .RelPermalink) }}{{ end }}{{ end }}
+{{ range $projects.ByWeight }}{{ $index = $index | append (dict "s" "projects" "t" (lower .Title) "u" .RelPermalink) }}{{ end }}
+{{ range site.Sections }}{{ $index = $index | append (dict "s" "sections" "t" (lower .Title) "u" .RelPermalink) }}{{ end }}
+<script type="application/json" id="index">{{ $index | jsonify | safeJS }}</script>
 {{ end }}

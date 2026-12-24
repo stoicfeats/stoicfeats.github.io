@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ $.Site.LanguageCode }}">
-{{- partial "head.html" . -}}
-
-<body a="{{ $.Site.Params.theme_config.appearance | default " auto " }}" class="section-static">
-    <main class="page-content" aria-label="Content">
-        <div class="{{ if eq .Section "notes" }}w-wide{{ else }}w{{ end }}">
-            <div class="content-wrapper">
-                {{- block "main" . }}{{- end }}
-            </div>
-            {{ partial "footer.html" }}
-        </div>
-    </main>
+<html lang="{{ site.Language.LanguageCode }}">
+{{ partial "head.html" . }}
+<body>
+<div class="page">
+<header class="bar">
+  <a href="{{ "/" | relURL }}">STOICFEATS(1)</a>
+  <span class="mid">general engineering manual</span>
+  <button class="link" id="theme" type="button" hidden>theme</button>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+</div>
 </body>
-
 </html>

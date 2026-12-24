@@ -1,0 +1,2 @@
+{{- /* math becomes mathml at build time, so no math library ships to the browser */ -}}
+{{- transform.ToMath .Inner (dict "displayMode" (eq .Type "block") "output" "mathml") -}}

@@ -2,6 +2,7 @@
 title: "pip vs npm (global vs isolated)"
 date: 2025-12-20T10:00:00+05:30
 draft: false
+topic: "systems"
 ---
 
 think of python virtual environments (venv) as a "project backpack" for your code.

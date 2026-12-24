@@ -2,6 +2,7 @@
 title: "how thinking uses energy"
 date: 2025-11-27T09:00:00+05:30
 draft: false
+topic: "brain"
 ---
 
 here is a shorter but still complete, high-value version of the notes.

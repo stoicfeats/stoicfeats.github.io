@@ -2,6 +2,7 @@
 title: "how to map keys in mac"
 date: 2025-11-22T12:00:00+05:30
 draft: false
+topic: "tools"
 ---
 
 we can map any key or shortcut in our mac. here is a quick way and the logic behind this.

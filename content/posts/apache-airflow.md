@@ -2,6 +2,7 @@
 title: "apache airflow"
 date: 2025-10-12T14:25:27+05:30
 draft: false
+topic: "systems"
 ---
 
 ### 1. why apache airflow was invented

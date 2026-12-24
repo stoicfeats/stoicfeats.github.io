@@ -2,6 +2,7 @@
 title: "quantization"
 date: 2025-12-20T10:00:00+05:30
 draft: false
+topic: "ai"
 ---
 
 quantization is the "magic trick" that allows us to run a model that should require 6.4 gb of ram in just 2.0 gb.
@@ -38,7 +39,7 @@ in technical terms, we are moving from 16-bit weights to 4-bit weights.
   we look at that block and find the highest number (e.g., 0.95) and the lowest (e.g., 0.10).
 
 - **step c: creating the "buckets"**
-  since we are using 4 bits, we have $2^4 = 16$ possible "buckets" (levels). we divide the space between 0.10 and 0.95 into 16 equal steps.
+  since we are using 4 bits, we have \(2^4 = 16\) possible "buckets" (levels). we divide the space between 0.10 and 0.95 into 16 equal steps.
 
 - **step d: mapping (the rounding)**
   we take a super-precise 16-bit number like 0.82459132 and ask: "which of my 16 buckets is this closest to?" maybe it's closest to bucket #13. we throw away the precise 0.82459132 and just store the number 13.

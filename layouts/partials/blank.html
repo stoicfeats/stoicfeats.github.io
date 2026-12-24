@@ -1,0 +1,2 @@
+{{- /* a value, or a [blank] that is only ever visible on the local dev server */ -}}
+{{- with .value }}{{ . }}{{ else }}{{ if hugo.IsDevelopment }}<span class="blank">[{{ $.ask }}]</span>{{ end }}{{ end -}}

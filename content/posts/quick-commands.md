@@ -2,6 +2,7 @@
 title: "quick commands"
 date: 2025-12-20T09:00:00+05:30
 draft: false
+topic: "tools"
 ---
 
 here is a list of quick commands that can come in handy.

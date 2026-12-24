@@ -1,0 +1,6 @@
+<li class="row">
+  <span class="mu">{{ .Params.sort }}</span>
+  <a href="{{ .RelPermalink }}">{{ lower .Title }}</a>
+  <span>{{ .Params.line }}</span>
+  <span class="mu">{{ if .Params.project_url }}live{{ else }}notes{{ end }}</span>
+</li>

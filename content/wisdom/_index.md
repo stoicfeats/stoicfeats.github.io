@@ -6,9 +6,9 @@ url: "/wisdom"
 aliases: ["/wisdom"]
 ---
 
-![learning_error_image](/images/learning/wisdom.jpg)
+winning is the only option. (ye, 2020)
 
-#### *source : tweets, quotes, books, conversations, etc.*
+*source: tweets, quotes, books, conversations, etc.*
 
 - spend the day reading not scrolling 
 - if you need perfect conditions to start, it means your success is conditional. if you want unconditional success, then be willing to start in under any circumstance.

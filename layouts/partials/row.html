@@ -1,0 +1,6 @@
+{{- /* one line of a listing: date, title, topic */ -}}
+<li class="row row-post"{{ with .Params.topic }} data-topic="{{ . }}"{{ end }}>
+  <time class="mu" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <a href="{{ .RelPermalink }}">{{ lower .Title }}</a>
+  <span class="mu">{{ .Params.topic }}</span>
+</li>

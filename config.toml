@@ -1,3 +1,6 @@
+title = "stoicfeats"
+languageCode = "en"
+
 [module]
   [module.hugoVersion]
     extended = true
@@ -10,6 +13,11 @@
     [markup.goldmark.parser.attribute]
       block = true
       title = true
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block  = [['$$', '$$'], ['\[', '\]']]
+        inline = [['\(', '\)']]
 
   [markup.highlight]
     anchorLineNos      = false
@@ -21,7 +29,7 @@
     lineNoStart        = 1
     lineNos            = false
     lineNumbersInTable = true
-    noClasses          = true
+    noClasses          = false
     noHl               = false
     style              = 'rrt'
     tabWidth           = 4
@@ -32,18 +40,9 @@
     ordered    = false
 
 [params]
-  title = "stoic feats"
-  description = "personal website"
+  description = "yash chaudhary, ai engineer. projects, writing and resume, as a manual page."
   favicon = "favicon.ico"
   
-  [params.theme_config]
-    appearance        = "auto"
-    back_home_text    = "← ..."
-    date_format       = "2006-01-02"
-    isListGroupByDate = true
-    isShowFooter      = true
-    show_description  = false
-
 [privacy]
   [privacy.x]
     disable = false

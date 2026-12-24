@@ -4,9 +4,19 @@ date: 2026-01-12T23:24:00+05:30
 level: "intermediate"
 draft: false
 project_url: "https://x-marks.space"
+weight: 1
+sort: "web app"
+line: "browse, filter and star an archive of saved tweets"
+stack: "react, typescript, vite, tailwind, firebase"
+why: "Saved tweets pile up faster than anyone rereads them. Harvester takes an exported archive, normalises it, and lays it out as a dense grid you can filter by media, threads or favourites."
+arch:
+  - ["input", "tweet json, by drag and drop or pasted in"]
+  - ["normaliser", "one shape for several archive formats"]
+  - ["grid", "masonry layout, one to five columns"]
+  - ["storage", "local storage for guests, firestore when signed in"]
+repo: ""
+setup: []
 ---
-
-## technical notes
 
 ### core architecture
 - **frontend**: react 18 + typescript + vite.

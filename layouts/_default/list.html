@@ -1,8 +1,20 @@
 {{ define "main" }}
-{{ partial "back_link.html" .}}
-
-<h1>{{ .Title }}</h1>
-
-{{ .Content }}
-{{ partial "post_list.html" (dict "context" . "section" .Section)}}
+<p class="sh">NAME</p>
+<div class="b"><h1>{{ lower .Title }}</h1></div>
+{{ with .Content }}<article class="prose">{{ . }}</article>{{ end }}
+{{ with .Sections }}
+  {{ range .ByWeight }}
+  <h2><a href="{{ .RelPermalink }}">{{ upper .Title }}</a></h2>
+  <div class="b">
+    {{ with .Content }}<div class="mu">{{ . }}</div>{{ end }}
+    <ul>{{ range .RegularPages.ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}</ul>
+  </div>
+  {{ end }}
+{{ else }}
+  {{ range .RegularPages.GroupByDate "2006" }}
+  <h2>{{ .Key }}</h2>
+  <ul class="b">{{ range .Pages }}{{ partial "row.html" . }}{{ end }}</ul>
+  {{ end }}
+{{ end }}
+{{ partial "see_also.html" . }}
 {{ end }}

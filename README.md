@@ -13,20 +13,15 @@ make run
 ## structure
 
 ```
-content/
-├── _index.md          # homepage
-├── posts/             # blog posts
-├── projects/          # project roadmap
-├── learning/          # learning resources
-│   ├── genai/        # generative ai
-│   └── rag/          # retrieval-augmented generation
-├── wisdom/            # thoughts & insights
-└── resume/            # professional resume
-```aa
+data/profile.toml      # who you are: role, experience, links, training
+content/projects/      # one file per project (line, why, arch, setup, repo)
+content/posts/         # set `topic:` to list a post on the homepage
+content/notes/         # working notes, one folder per project
+content/wisdom/        # lines worth keeping
+assets/css/stoicfeats.css# the whole design, light and dark
+assets/js/stoicfeats.js  # theme switch, flags and the command prompt
+```
 
-## customization
+empty values show as a red [blank] on the local server and are left out of the live site.
 
-- homepage: edit `content/_index.md`
-- blog: add posts in `content/posts/`
-- config: update `config.toml`
-- style: modify `assets/css/main.scss`
+send people a version meant for them: `/#recruiter`, `/#engineer`, `/#human`.

@@ -2,6 +2,7 @@
 title: "model runner and daemon basics"
 date: 2025-12-20T09:00:00+05:30
 draft: false
+topic: "ai"
 ---
 
 ## 1. what is a model runner?
